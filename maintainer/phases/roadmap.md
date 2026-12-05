@@ -15,7 +15,7 @@ W-0 ──► CH-1 mailer wired ──► W-1 signup / offers / welcome ──�
                                    │         │                      │
                                    │         │                      ├─► W-4 broadcast ──► WEB-5
                                    │         │                      │    (also A-1, CH-1, CH-4)
-                                   │         │                      └─► AU-1 scheduler ──► AU-2, AU-3, AU-4
+                                   │         │                      └─► AU-1 scheduler ──► AU-2 (W-1 signup visit), AU-3, AU-4
                                    │         └─► D-3 deletion ──► WEB-2
                                    │
                                    ├─► W-3 redeem ──► WEB-3

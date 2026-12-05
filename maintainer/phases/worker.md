@@ -33,15 +33,15 @@ Health route, stub routes that validate input and return 501, cron handler stub,
 
 ### W-1  Signup, offers and welcome  · [v1]
 
-Was T-1 (API). The welcome _email_ is sent through CH-1 / CH-3.
+The welcome _email_ is sent through CH-1 / CH-3.
 
 **Depends on:** W-0, CH-1.
 **Unlocks:** WEB-1, WEB-8, W-2, W-3, A-1, D-1, AU-2, AU-3, AU-4, LR-2.
-**Done when:** `POST /api/v1/public/:shop/signup` creates a customer with consent timestamp, wording version and source, issues a unique code like `EMI-4821` valid 14 days, and sends the welcome email through the channel layer. A repeat signup with the same email returns the existing active code instead of a second reward. `GET /api/v1/public/:shop` returns the public shop. `POST /api/v1/owner/businesses` and `GET`/`POST /api/v1/owner/offers` work.
+**Done when:** `POST /api/v1/public/:shop/signup` creates a customer with consent timestamp, wording version and source, records a visit with `source=qr`, issues a unique code like `EMI-4821` valid 14 days, and sends the welcome email through the channel layer. A repeat signup with the same email returns the existing active code instead of a second reward. `GET /api/v1/public/:shop` returns the public shop. `POST /api/v1/owner/businesses` and `GET`/`POST /api/v1/owner/offers` work.
 
 ### W-2  Customer directory  · [v1]
 
-Was part of T-2 / the old W-2 (the list only). Unsubscribe, suppression and deletion are [`data.md`](./data.md) D-1–D-3.
+Unsubscribe, suppression and deletion are [`data.md`](./data.md) D-1–D-3.
 
 **Depends on:** W-1.
 **Unlocks:** WEB-2, D-3, D-4 (later).
@@ -49,7 +49,7 @@ Was part of T-2 / the old W-2 (the list only). Unsubscribe, suppression and dele
 
 ### W-3  Redeem  · [v1]
 
-Was T-3 / the old W-3 (code lifecycle). The points _worth_ of a redeem is LR-1.
+The points _worth_ of a redeem is LR-1.
 
 **Depends on:** W-1.
 **Unlocks:** WEB-3, LR-1, W-5, W-6 (later).
@@ -57,15 +57,13 @@ Was T-3 / the old W-3 (code lifecycle). The points _worth_ of a redeem is LR-1.
 
 ### W-4  Broadcast  · [v1]
 
-Was T-5 / the old W-5. Headers and rate limits are CH-1 / CH-4; suppression is D-2.
+Headers and rate limits are CH-1 / CH-4; suppression is D-2.
 
 **Depends on:** W-2, A-1, D-2, CH-1, CH-4.
 **Unlocks:** WEB-5, CH-6, CH-7 (later channels use this same endpoint).
 **Done when:** `POST /api/v1/owner/broadcasts` selects every customer who opted in and is not unsubscribed, enqueues a send through the channel layer, and returns recipient and skipped-for-no-consent counts. The worker does not send around the channel layer.
 
 ### W-5  Stats  · [v1]
-
-Was T-6 / the old W-6.
 
 **Depends on:** W-3.
 **Unlocks:** WEB-6, O-4 (later).
@@ -77,15 +75,13 @@ Was T-6 / the old W-6.
 
 ### W-6  Locations API  · [later]
 
-Was L-3 / the old W-9. Schema already has `locations` and optional `locationId` on redemptions and visits.
+Schema already has `locations` and optional `locationId` on redemptions and visits.
 
 **Depends on:** W-3.
 **Unlocks:** WEB-10, M-4.
 **Done when:** Owners can create and list locations for a business. Redemptions and visits accept a `locationId` and reject IDs from another business. Stats can be filtered by location.
 
 ### W-7  Review insight  · [later]
-
-Was L-4 / the old W-10.
 
 **Depends on:** AU-2.
 **Unlocks:** WEB-11.

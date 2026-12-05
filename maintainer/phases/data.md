@@ -16,23 +16,17 @@ Prefixes are `D-`. Tags: **[v1]**, **[later]**, **[maybe]**.
 
 ### D-1  Unsubscribe  · [v1]
 
-Was part of T-2 / W-2.
-
 **Depends on:** W-1 (customers have `unsubscribe_token`).
 **Unlocks:** D-2, WEB-2 (the confirmation page).
 **Done when:** `GET /u/:token` and the one-click `POST` set `unsubscribed_at` with no login, and work without JavaScript (RFC 8058 `List-Unsubscribe-Post`). A used or unknown token fails clearly. The confirmation page may live in [`web.md`](./web.md); the state change is this slice.
 
 ### D-2  Send-time suppression  · [v1]
 
-Was part of T-2 / W-2 ("tests prove unsubscribed customers are never selected for sends").
-
 **Depends on:** D-1, CH-1.
 **Unlocks:** W-4, AU-1, CH-6, CH-7.
 **Done when:** Every marketing send path (welcome is already opt-in-only at signup, plus broadcast and automations) skips customers with `unsubscribed_at` set or `marketing_consent` false. Tests cover each path. A skipped send is recorded as `skipped`, not `sent`.
 
 ### D-3  Deletion  · [v1]
-
-Was part of T-2 / W-2.
 
 **Depends on:** W-2.
 **Unlocks:** WEB-2 (the delete action).
@@ -43,8 +37,6 @@ Was part of T-2 / W-2.
 ## Later
 
 ### D-4  Data export  · [later]
-
-Was W-12 / part of L-5.
 
 **Depends on:** W-2, A-1.
 **Unlocks:** WEB-13.

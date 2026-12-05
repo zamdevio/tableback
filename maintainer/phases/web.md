@@ -4,7 +4,7 @@ The Cloudflare Pages app: `apps/web`. Public QR landing and the installable owne
 
 **Goal.** Customers finish the table-QR journey in the browser with no app and no account. Owners can run the shop from their phone or desktop browser, including redeem-by-camera.
 
-**Scope.** Vite + React routes, PWA shell, and the UI that talks to `apps/worker` through `@tableback/contract`. No second API. UI language is [`i18n.md`](./i18n.md) LOC-2 (was WEB-9). Native apps are [`mobile.md`](./mobile.md). The project site at tableback.dev is [`site.md`](./site.md).
+**Scope.** Vite + React routes, PWA shell, and the UI that talks to `apps/worker` through `@tableback/contract`. No second API. UI language is [`i18n.md`](./i18n.md) LOC-2. Native apps are [`mobile.md`](./mobile.md). The project site at tableback.dev is [`site.md`](./site.md).
 
 Entry: [`focus.md`](./focus.md). Build order: [`roadmap.md`](./roadmap.md). Product: [`../agents/charter.md`](../agents/charter.md).
 
@@ -24,23 +24,17 @@ Public home, `/r/:shop` form stub (consent box unticked and required), owner das
 
 ### WEB-1  QR signup form  · [v1]
 
-Was T-1 (UI).
-
 **Depends on:** WEB-0, W-1.
 **Unlocks:** WEB-7.
 **Done when:** `/r/:shop` loads the shop name and welcome offer from `GET /api/v1/public/:shop`, submits `POST /api/v1/public/:shop/signup`, and shows the issued code and expiry. The consent checkbox starts unticked and is required. A repeat visitor with the same email sees their existing active code, not an error they cannot understand.
 
 ### WEB-2  Customers  · [v1]
 
-Was T-2 (UI).
-
 **Depends on:** WEB-0, W-2, D-1, D-3.
 **Unlocks:** WEB-13 (later).
-**Done when:** `/owner/customers` lists customers with consent and unsubscribe status. The owner can delete a customer (with a confirmation). `/u/:token` shows a confirmation page after unsubscribe, and works with JavaScript disabled if the worker already handled the POST.
+**Done when:** `/owner/customers` lists customers with consent and unsubscribe status. The owner can delete a customer (with a confirmation). Referral activity from LR-2 is visible on the customer record once LR-2 has landed. `/u/:token` shows a confirmation page after unsubscribe, and works with JavaScript disabled if the worker already handled the POST.
 
 ### WEB-3  Redeem  · [v1]
-
-Was T-3 (UI).
 
 **Depends on:** WEB-0, W-3.
 **Unlocks:** nothing further in v1 (M-2 is later).
@@ -48,7 +42,7 @@ Was T-3 (UI).
 
 ### WEB-4  Owner sign-in  · [v1]
 
-Was T-4 (UI). The API is A-1.
+The API is A-1.
 
 **Depends on:** WEB-0, A-1.
 **Unlocks:** WEB-5, WEB-6, WEB-8, WEB-16 (maybe), WEB-17 (later).
@@ -56,15 +50,11 @@ Was T-4 (UI). The API is A-1.
 
 ### WEB-5  Broadcast  · [v1]
 
-Was T-5 (UI).
-
 **Depends on:** WEB-4, W-4.
 **Unlocks:** WEB-12 (later).
 **Done when:** `/owner/broadcast` sends a promo and shows recipients vs skipped-for-no-consent. Copy reminds the owner that only opted-in customers are reached.
 
 ### WEB-6  Stats  · [v1]
-
-Was T-6 (UI).
 
 **Depends on:** WEB-4, W-5.
 **Unlocks:** nothing further in v1.
@@ -72,7 +62,7 @@ Was T-6 (UI).
 
 ### WEB-7  Referral UI  · [v1]
 
-Was T-8 (UI). The API is LR-2.
+The API is LR-2.
 
 **Depends on:** WEB-1, LR-2.
 **Unlocks:** nothing further in v1.
@@ -92,15 +82,11 @@ Needed so an operator can set the welcome offer and put a QR on the table.
 
 ### WEB-10  Multi-location UI  · [later]
 
-Was L-3 (UI).
-
 **Depends on:** WEB-8, W-6.
 **Unlocks:** nothing (M-4 is the mobile counterpart).
 **Done when:** Owners can add locations, scope redemptions and stats by location, and print a QR per table or location.
 
 ### WEB-11  Review insight UI  · [later]
-
-Was L-4 (UI).
 
 **Depends on:** W-7.
 **Unlocks:** nothing.
@@ -113,8 +99,6 @@ Was L-4 (UI).
 **Done when:** The broadcast form can pick email, SMS, and/or WhatsApp, and disables channels that have no keys configured.
 
 ### WEB-13  Data export UI  · [later]
-
-Was part of L-5.
 
 **Depends on:** WEB-2, D-4.
 **Unlocks:** nothing.

@@ -16,7 +16,7 @@ Prefixes are `LR-`. Tags: **[v1]**, **[later]**, **[maybe]**.
 
 ### LR-1  Points ledger  · [v1]
 
-Was part of T-3 / W-3 (the ledger write). W-3 still marks the code redeemed and writes the visit; this slice is the worth of that visit.
+W-3 still marks the code redeemed and writes the visit; this slice is the worth of that visit.
 
 **Depends on:** W-3.
 **Unlocks:** LR-2, LR-3 (later), W-5 (stats can include a truthful points picture, but do not have to wait).
@@ -24,11 +24,11 @@ Was part of T-3 / W-3 (the ledger write). W-3 still marks the code redeemed and 
 
 ### LR-2  Referrals  · [v1]
 
-Was T-8 / W-8 (API). The matching UI is WEB-7.
+The matching UI is WEB-7.
 
 **Depends on:** LR-1, W-1.
 **Unlocks:** WEB-7, LR-4 (later).
-**Done when:** Each customer has a referral code, accepted on signup via `referralCode`. A referred signup rewards both sides once the friend redeems their first code, with abuse limits (one reward per referred email; a customer cannot refer themselves). The exact reward (code, points, or both) is an open question in the charter; this slice must pick one only after the owner decides, or land a conservative default documented in the charter decisions log.
+**Done when:** Each customer has a referral code, accepted on signup via `referralCode`. A referred signup rewards both sides once the friend redeems their first code, with abuse limits (one reward per referred email; a customer cannot refer themselves). The owner can read a customer's referral activity through the API (their code, referred signups, and rewards issued). The exact reward (code, points, or both) is an open question in the charter; this slice must pick one only after the owner decides, or land a conservative default documented in the charter decisions log.
 
 ---
 
@@ -36,7 +36,7 @@ Was T-8 / W-8 (API). The matching UI is WEB-7.
 
 ### LR-3  Loyalty tiers  · [later]
 
-Was W-14. The video's "points unlock offers." Thresholds and rewards need a charter decision if they are still open.
+The video's "points unlock offers." Thresholds and rewards need a charter decision if they are still open.
 
 **Depends on:** LR-1.
 **Unlocks:** WEB-15.

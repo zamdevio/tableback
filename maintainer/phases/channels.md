@@ -36,8 +36,6 @@ The console and Resend adapters already exist as stubs in `@tableback/mailer`. T
 
 ### CH-4  Rate limits  · [v1]
 
-Was part of T-5 / W-5.
-
 **Depends on:** CH-1.
 **Unlocks:** W-4.
 **Done when:** Outbound sends are rate-limited to stay inside the configured provider's limits. A burst of broadcasts or a cron sweep cannot run away. Limits are documented for the console and Resend adapters.
@@ -56,7 +54,7 @@ Default production provider is still an [open question](../agents/charter.md#8-o
 
 ### CH-6  SMS  · [later]
 
-Was part of L-2 / W-11. Implements the existing `TextSender` interface.
+Implements the existing `TextSender` interface.
 
 **Depends on:** CH-1, D-2.
 **Unlocks:** WEB-12, AU-6, CH-7 (can proceed in either order with CH-7).
@@ -64,7 +62,7 @@ Was part of L-2 / W-11. Implements the existing `TextSender` interface.
 
 ### CH-7  WhatsApp  · [later]
 
-Was part of L-2 / W-11. Likely to matter more than SMS in Malaysia.
+Likely to matter more than SMS in Malaysia.
 
 **Depends on:** CH-1, D-2.
 **Unlocks:** WEB-12, AU-6.

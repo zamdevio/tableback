@@ -16,7 +16,7 @@ Prefixes are `A-`. Tags: **[v1]**, **[later]**, **[maybe]**.
 
 ### A-1  Email OTP and sessions  · [v1]
 
-Was T-4 / W-4 (API). The matching UI is WEB-4.
+The matching UI is WEB-4.
 
 **Depends on:** W-1 (a business exists to be the owner of).
 **Unlocks:** WEB-4, M-1, A-2, A-3, W-4 (broadcast is an authenticated owner action).

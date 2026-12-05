@@ -20,27 +20,23 @@ Platform for the jobs. The cron stub already exists in `apps/worker` (`src/sched
 
 **Depends on:** W-0, CH-1, D-2.
 **Unlocks:** AU-2, AU-3, AU-4, AU-5 (later).
-**Done when:** A cron sweep runs registered jobs. Time-sensitive one-offs (for example a review request a few hours after a visit) can be scheduled with a Durable Object alarm. Every enqueue uses `messages.dedupe_key`. A test that runs a sweep twice proves no double send. Jobs that are not yet implemented report `processed: 0` rather than failing the sweep.
+**Done when:** A cron sweep runs registered jobs. Time-sensitive one-offs (for example a review request a few hours after a signup visit) can be scheduled with a Durable Object alarm. Every enqueue uses `messages.dedupe_key`. A test that runs a sweep twice proves no double send. Jobs that are not yet implemented report `processed: 0` rather than failing the sweep.
 
 ### AU-2  Review request  · [v1]
 
-Was part of T-7 / W-7. No review gating.
+No review gating.
 
 **Depends on:** AU-1, W-1, CH-3.
 **Unlocks:** W-7 (private feedback later, needs this ask to exist).
-**Done when:** After a visit, every customer is sent a "How was it?" plus a Google review link, at a default delay. The link is never hidden or conditioned on the rating. Unsubscribed and non-consenting customers are skipped (D-2). Idempotent under a repeated sweep.
+**Done when:** After a signup visit recorded by W-1 (`source=qr`), every customer is sent a "How was it?" plus a Google review link, at a default delay. The link is never hidden or conditioned on the rating. Unsubscribed and non-consenting customers are skipped (D-2). Idempotent under a repeated sweep.
 
 ### AU-3  Birthday reward  · [v1]
-
-Was part of T-7 / W-7.
 
 **Depends on:** AU-1, W-1, CH-3.
 **Unlocks:** nothing further in v1.
 **Done when:** A customer with a birthday on file is issued and emailed a birthday reward about 7 days before, in the business timezone. One send per customer per year, proven by dedupe. Customers without a birthday are skipped, not errored.
 
 ### AU-4  Expiry reminder  · [v1]
-
-Was part of T-7 / W-7.
 
 **Depends on:** AU-1, W-1, CH-3.
 **Unlocks:** nothing further in v1.
@@ -51,8 +47,6 @@ Was part of T-7 / W-7.
 ## Later
 
 ### AU-5  Automation settings  · [later]
-
-Was W-13.
 
 **Depends on:** AU-2, AU-3, AU-4.
 **Unlocks:** WEB-14.

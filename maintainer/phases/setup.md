@@ -16,15 +16,13 @@ Prefixes are `S-`. Tags: **[v1]**, **[later]**, **[maybe]**.
 
 ### S-1  Setup script  · [v1]
 
-Was the first half of T-9 / the old S-1. Manual steps already live in [`docs/self-hosting.md`](../../docs/self-hosting.md); this slice replaces the wrangler-hand-edit part.
+Manual steps already live in [`docs/self-hosting.md`](../../docs/self-hosting.md); this slice replaces the wrangler-hand-edit part.
 
 **Depends on:** foundation (the monorepo deploys today with manual steps). Can proceed in parallel with product slices. A v1 release should not be called done without S-1, S-2, and S-3.
 **Unlocks:** S-2, S-4, S-6.
 **Done when:** `pnpm setup` creates the D1 database, applies migrations, writes the wrangler config, and prompts for secrets (owner auth, mail). It points at CH-2 for SPF/DKIM/DMARC. No secrets are written into tracked files.
 
 ### S-2  Deploy to Cloudflare button  · [v1]
-
-Was the second half of T-9 / the old S-1.
 
 **Depends on:** S-1 (the button should land on a repo that already has a setup path; it may be documented in the README in the same change).
 **Unlocks:** S-3.
@@ -42,15 +40,11 @@ Was the second half of T-9 / the old S-1.
 
 ### S-4  Upgrade and migrations  · [later]
 
-Was part of the old S-2 / L-5.
-
 **Depends on:** S-1.
 **Unlocks:** nothing (SITE-3 can link here).
 **Done when:** Docs (and, if useful, a `pnpm upgrade` or documented sequence) cover pull, install, D1 migrate, and redeploy. A migration that needs a backup first says so. An operator can follow the steps without reading the source.
 
 ### S-5  Backup and restore  · [later]
-
-Was part of the old S-2 / L-5.
 
 **Depends on:** S-1.
 **Unlocks:** nothing.

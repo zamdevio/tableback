@@ -8,13 +8,11 @@ The owner app for Android and iOS: planned `apps/mobile`, Expo (React Native). C
 
 Entry: [`focus.md`](./focus.md). Build order: [`roadmap.md`](./roadmap.md). Product: [`../agents/charter.md`](../agents/charter.md).
 
-Prefixes are `M-`. The whole phase is **[later]** (was L-1, plus location and push).
+Prefixes are `M-`. The whole phase is **[later]**.
 
 ---
 
 ### M-0  Scaffold  · [later]
-
-Was the start of L-1.
 
 **Depends on:** A-1 (the same sign-in API the app will use), and a stable web owner surface — do not start M-0 while core `/owner` slices are still open. Also requires `apps/mobile` to be added to authorized surfaces in `architecture.md` before any files are created.
 **Unlocks:** M-1, LOC-3.
@@ -39,8 +37,6 @@ Was the start of L-1.
 **Done when:** The app can list customers, send a broadcast, and show the same basic stats as `/owner` on the web, all through existing worker routes. No mobile-only API.
 
 ### M-4  Locations  · [later]
-
-Was L-3 (mobile).
 
 **Depends on:** M-3, W-6.
 **Unlocks:** nothing.

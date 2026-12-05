@@ -81,7 +81,7 @@ The default owner surface. Installable in the browser; camera redeem works where
 - See customers with consent status, and delete a customer and their messages. [v1]
 - Broadcast a promo to everyone who opted in, and see how many were skipped for no consent. [v1]
 - See basic stats: customers, codes issued and redeemed, messages sent. [v1]
-- Read a customer's referral activity as it exists in v1. [v1]
+- Read a customer's referral activity (their code, referred signups, and rewards issued). [v1]
 - Manage locations, print a QR per table or location, and scope redemptions and stats. [later]
 - Read private review feedback. [later]
 - Pick email / SMS / WhatsApp on a broadcast, for channels that have keys. [later]
@@ -113,7 +113,9 @@ Idempotent through `messages.dedupe_key`. A cron sweep handles the daily work; D
 
 ### Channels
 
-- Email, through `@tableback/mailer` (console adapter in dev; Resend adapter exists; SES is a possible later adapter). [v1] Default production provider is still open.
+- Email, through `@tableback/mailer` (console adapter in dev; Resend adapter). [v1] Default production provider is still open.
+- Sending-domain DNS: SPF, DKIM, and DMARC. [v1]
+- Amazon SES as an additional mail adapter. [later]
 - SMS. [later] (paid, operator's keys; not required)
 - WhatsApp. [later] (paid, operator's keys; likely to matter more than SMS in Malaysia)
 - Owner push on the mobile app. [later] Owner web push. [maybe]
@@ -135,11 +137,13 @@ The schema is already multi-location ready (`business_id` on tenant tables, a `l
 ### Setup, data and language
 
 - Manual self-host steps exist today; `pnpm setup` and a "Deploy to Cloudflare" button are required before v1 is called shippable. [v1]
+- A short landing at tableback.dev: what it is, that it is self-hosted and AGPL-3.0, a link to the repo and the self-hosting guide. [v1]
 - Upgrade, D1 backup and restore guides. [later]
 - Consent recorded (when, wording version, source). [v1]
 - One-click unsubscribe. [v1]
 - Owner-initiated deletion of a customer and their messages. [v1]
 - Portable data export for the operator. [later]
+- Retention period and scheduled deletion or anonymisation of expired personal data. [maybe]
 - UI locale and outbound message locale. [later]
 - An optional hosted path (for example `app.tableback.dev` and per-org subdomains), paying for Cloudflare usage, with an exit to self-host. Self-host remains the primary product. [later] (see [`cloud/`](../phases/cloud/))
 
