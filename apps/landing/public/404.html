@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#0F766E" />
+    <script>
+      (() => {
+        var m = document.cookie.match(/(?:^|;\s*)tb-theme=(light|dark)(?:;|$)/);
+        var t = m ? m[1] : window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        var r = document.documentElement;
+        r.setAttribute("data-theme", t);
+        r.style.colorScheme = t;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", t === "dark" ? "#071412" : "#0F766E");
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Page not found — Tableback</title>
+    <style>
+      :root {
+        --bg: #f6faf9;
+        --text: #0b1f1d;
+        --text-muted: #3f5f5b;
+        --accent: #0f766e;
+        --accent-hover: #115e59;
+        --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      }
+      [data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #071412;
+        --text: #e6faf7;
+        --text-muted: #8fb8b3;
+        --accent: #2dd4bf;
+        --accent-hover: #5eead4;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        display: grid;
+        place-items: center;
+        padding: 2.5rem 1.25rem;
+        color: var(--text);
+        background: var(--bg);
+        font-family: var(--font);
+        line-height: 1.6;
+      }
+      main { max-width: 28rem; text-align: center; }
+      img { display: block; width: 4.5rem; height: 4.5rem; margin: 0 auto 1.25rem; }
+      h1 { margin: 0 0 0.5rem; font-size: 1.5rem; }
+      p { margin: 0 0 1.25rem; color: var(--text-muted); }
+      a { color: var(--accent); }
+      a:hover { color: var(--accent-hover); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="/icon.svg" width="72" height="72" alt="" />
+      <h1>Page not found</h1>
+      <p>That address is not on this site.</p>
+      <p><a href="/">Back to the Tableback home page</a></p>
+    </main>
+  </body>
+</html>

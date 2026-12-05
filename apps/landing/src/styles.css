@@ -8,9 +8,8 @@
   --accent: #0f766e;
   --accent-hover: #115e59;
   --accent-soft: #ccfbf1;
-  --coral: #2dd4bf;
-  --pink: #14b8a6;
-  --rose: #0f766e;
+  --brand-light: #2dd4bf;
+  --brand: #0f766e;
   --btn-bg: #0f766e;
   --btn-bg-hover: #115e59;
   --btn-fg: #ffffff;
@@ -138,7 +137,7 @@ a:hover {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--rose) 28%, transparent);
+  background: color-mix(in srgb, var(--brand) 28%, transparent);
   color: inherit;
 }
 
@@ -515,7 +514,7 @@ a:hover {
   padding-block: 0.15rem;
   padding-inline-start: 0.85rem;
   border-inline-start: 3px solid;
-  border-image: linear-gradient(180deg, var(--coral), var(--rose)) 1;
+  border-image: linear-gradient(180deg, var(--brand-light), var(--brand)) 1;
 }
 
 .principles h3 {
