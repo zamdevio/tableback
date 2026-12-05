@@ -31,8 +31,33 @@
   --focus-offset: 3px;
 }
 
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #071412;
+  --bg-muted: #0b1c1a;
+  --bg-elevated: #102422;
+  --text: #e6faf7;
+  --text-muted: #8fb8b3;
+  --border: #1a3a36;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --btn-bg: #0f766e;
+  --btn-bg-hover: #115e59;
+  --btn-fg: #ffffff;
+  --banner-bg: #0c2421;
+  --banner-border: #1a4a44;
+  --code-bg: #0c2421;
+  --code-fg: #5eead4;
+  --icon-bg: #0c2421;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px rgb(0 0 0 / 0.28);
+  --hero-glow-a: rgb(45 212 191 / 0.28);
+  --hero-glow-b: rgb(20 184 166 / 0.16);
+  --hero-glow-c: rgb(15 118 110 / 0.12);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
     --bg: #071412;
     --bg-muted: #0b1c1a;
     --bg-elevated: #102422;
@@ -65,6 +90,7 @@
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  color-scheme: light;
 }
 
 body {
@@ -75,7 +101,6 @@ body {
   font-family: var(--font);
   font-size: 1rem;
   line-height: 1.65;
-  color-scheme: light dark;
 }
 
 img,
@@ -134,6 +159,64 @@ a:hover {
 
 .skip-link:focus-visible {
   transform: none;
+}
+
+.site-bar {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  z-index: 10;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  color: var(--accent);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  color: var(--accent-hover);
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+.theme-toggle .icon-moon {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun {
+    display: block;
+  }
+
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon {
+    display: none;
+  }
 }
 
 .wrap {
@@ -584,7 +667,8 @@ a:hover {
     scroll-behavior: auto;
   }
 
-  .btn {
+  .btn,
+  .theme-toggle {
     transition: none;
   }
 }

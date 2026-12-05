@@ -5,6 +5,7 @@ import { OwnerLayout } from "./routes/OwnerLayout";
 import { OwnerOverview } from "./routes/OwnerOverview";
 import { OwnerRedeem } from "./routes/OwnerRedeem";
 import { ShopSignup } from "./routes/ShopSignup";
+import { ThemeToggle } from "./ThemeToggle";
 
 function Home() {
   return (
@@ -29,17 +30,22 @@ function NotFound() {
 
 export function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      {/* Public QR landing: no account, no app install. */}
-      <Route path="/r/:shop" element={<ShopSignup />} />
-      <Route path="/owner" element={<OwnerLayout />}>
-        <Route index element={<OwnerOverview />} />
-        <Route path="redeem" element={<OwnerRedeem />} />
-        <Route path="customers" element={<OwnerCustomers />} />
-        <Route path="broadcast" element={<OwnerBroadcast />} />
-      </Route>
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+    <>
+      <div className="site-bar">
+        <ThemeToggle />
+      </div>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        {/* Public QR landing: no account, no app install. */}
+        <Route path="/r/:shop" element={<ShopSignup />} />
+        <Route path="/owner" element={<OwnerLayout />}>
+          <Route index element={<OwnerOverview />} />
+          <Route path="redeem" element={<OwnerRedeem />} />
+          <Route path="customers" element={<OwnerCustomers />} />
+          <Route path="broadcast" element={<OwnerBroadcast />} />
+        </Route>
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </>
   );
 }
