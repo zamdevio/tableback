@@ -10,6 +10,7 @@ Coding agents: start here.
 | ------------------ | ------------------------------------------------------------ |
 | `apps/worker`      | The single backend (Hono on Cloudflare Workers, D1).         |
 | `apps/web`         | Vite + React app for Cloudflare Pages.                       |
+| `apps/landing`     | Static Vite site (HTML + CSS, no React) for tableback.dev.   |
 | `packages/*`       | `@tableback/contract`, `@tableback/db`, `@tableback/mailer`. |
 | `docs/`            | End-user docs: self-hosting, privacy.                        |
 | `maintainer/`      | Control plane: agents, phases, shipped.                      |

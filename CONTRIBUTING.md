@@ -18,6 +18,7 @@ cp apps/worker/.dev.vars.example apps/worker/.dev.vars
 pnpm db:migrate:local   # create the local D1 database
 pnpm worker:dev         # API via wrangler dev
 pnpm web:dev            # web app via Vite, in a second terminal
+pnpm landing:dev        # project site via Vite, http://localhost:5174
 ```
 
 Before you open a pull request, run `pnpm verify`. It runs typecheck, lint, tests and build, which is the same as CI.

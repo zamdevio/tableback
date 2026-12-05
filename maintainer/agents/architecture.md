@@ -18,7 +18,7 @@ Tableback is a self-hostable, open-source retention tool for restaurants and caf
 ```text
 apps/worker/        # Hono API, D1 via Drizzle, cron handler. The only backend.
 apps/web/           # Vite + React for Cloudflare Pages: public /r/:shop and owner /owner (PWA)
-apps/landing/       # Vite + React for Cloudflare Pages: project site at tableback.dev (no customer data)
+apps/landing/       # Static Vite site (HTML + CSS, no React) for Cloudflare Pages: project site at tableback.dev (no customer data)
 packages/contract/  # zod schemas + typed API client, shared by web (and future mobile)
 packages/db/        # Drizzle schema + SQL migrations (D1 / SQLite)
 packages/mailer/    # Mailer and TextSender interfaces; Resend and console adapters

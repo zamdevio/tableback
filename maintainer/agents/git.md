@@ -24,4 +24,4 @@ Author on this repo: `zamdevio <me@zamdev.io>`.
 ```
 
 **Types:** `feat`, `fix`, `refactor`, `docs`, `chore`, `test`, `build`.
-**Scopes:** `worker`, `web`, `contract`, `db`, `mailer`, `docs`, `maintainer`, `ci`.
+**Scopes:** `worker`, `web`, `landing`, `contract`, `db`, `mailer`, `docs`, `maintainer`, `ci`.

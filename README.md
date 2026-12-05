@@ -95,13 +95,13 @@ To deploy your own copy, follow [`docs/self-hosting.md`](./docs/self-hosting.md)
 
 ## Repo layout
 
-pnpm monorepo: Hono on Cloudflare Workers with D1 and Drizzle, Vite + React 19 PWA on Cloudflare Pages.
+pnpm monorepo: Hono on Cloudflare Workers with D1 and Drizzle; a Vite + React 19 PWA (`apps/web`) and a static Vite site (`apps/landing`) on Cloudflare Pages.
 
 | Path                 | What it is                                                                                                                                             |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `apps/worker`        | The one backend: Hono API on Cloudflare Workers, D1 database, cron trigger. The web app shares it.                                                     |
 | `apps/web`           | Vite + React app for Cloudflare Pages: public QR landing (`/r/:shop`) and owner dashboard (`/owner`), installable as a PWA.                            |
-| `apps/landing`       | Project site for [tableback.dev](https://tableback.dev): what Tableback is, plus links to the repo and docs.                                           |
+| `apps/landing`       | Static Vite site (HTML + CSS, no React) for [tableback.dev](https://tableback.dev): what Tableback is, plus links to the repo and docs.                |
 | `packages/contract`  | Shared zod schemas and typed API client.                                                                                                               |
 | `packages/db`        | Drizzle schema and SQL migrations for D1.                                                                                                              |
 | `packages/mailer`    | Mail provider interface with Resend and console adapters.                                                                                              |

@@ -4,7 +4,7 @@ The _project_ presence at [tableback.dev](https://tableback.dev): marketing, ope
 
 **Goal.** Someone who finds the domain or the repo understands what Tableback is, how to self-host it, and how it is licensed, without cloning first.
 
-**Scope.** A public site, the published docs, a changelog. `docs/` in the repo remains the source; this phase is how they are published. The site lives in `apps/landing`, listed under authorized surfaces in [`../agents/architecture.md`](../agents/architecture.md). The optional hosted product path is [`cloud/`](./cloud/), not this phase.
+**Scope.** A public site, the published docs, a changelog. `docs/` in the repo remains the source; this phase is how they are published. The site lives in `apps/landing`, listed under authorized surfaces in [`../agents/architecture.md`](../agents/architecture.md). It is a static Vite site (HTML + CSS, no React) with no worker or API dependency. The optional hosted product path is [`cloud/`](./cloud/), not this phase.
 
 Entry: [`focus.md`](./focus.md). Build order: [`roadmap.md`](./roadmap.md). Product: [`../agents/charter.md`](../agents/charter.md).
 
