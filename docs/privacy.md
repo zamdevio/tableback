@@ -1,6 +1,6 @@
 # Privacy and consent
 
-Tableback collects personal data for marketing. If you self-host it, **you are the data controller**: you decide what is collected and you are responsible for following the law where your customers live (for example Malaysia's PDPA 2010, or the GDPR for customers in the EU or UK). This page is an engineering checklist, not legal advice.
+Tableback collects personal data for marketing. If you self-host it, **you are the data controller**: you decide what is collected and you are responsible for following the law where your customers live (for example Malaysia's PDPA 2010, or the GDPR for customers in the EU or UK). A later hosted path, if offered, would have its own terms ([`../maintainer/phases/cloud/platform.md`](../maintainer/phases/cloud/platform.md) CL-8); this page remains the self-host checklist. This page is an engineering checklist, not legal advice.
 
 ## What the software does
 

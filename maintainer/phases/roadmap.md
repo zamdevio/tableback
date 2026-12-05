@@ -51,6 +51,9 @@ S-4 upgrade, S-5 backup, S-6 secrets rotation
 O-3 error hook, O-4 delivery metrics, O-5 audit log
 LOC-1 messages  ∥  LOC-2 web UI  ──► LOC-3 mobile UI
 SITE-1 ──► SITE-2 docs site ──► SITE-3 changelog
+CL-1 org model ──► CL-2 hosted entry ──► CL-3 tenant provisioning ──► CL-4 usage and exit
+CL-11 single codebase ──► CL-10 cloud runtime ──► CL-2, CL-3, CL-7
+CL-5 BYO mail/SMS  ∥  CL-6 self-host stays first  ∥  CL-7 abuse  ∥  CL-8 terms  ∥  CL-9 support
 ```
 
 ## Old IDs

@@ -4,7 +4,7 @@ The _project_ presence at [tableback.dev](https://tableback.dev): marketing, ope
 
 **Goal.** Someone who finds the domain or the repo understands what Tableback is, how to self-host it, and how it is licensed, without cloning first.
 
-**Scope.** A public site, the published docs, a changelog. `docs/` in the repo remains the source; this phase is how they are published. Do not scaffold a new app until SITE-1 updates [`../agents/architecture.md`](../agents/architecture.md) (same rule as `apps/mobile`).
+**Scope.** A public site, the published docs, a changelog. `docs/` in the repo remains the source; this phase is how they are published. The site lives in `apps/landing`, listed under authorized surfaces in [`../agents/architecture.md`](../agents/architecture.md). The optional hosted product path is [`cloud/`](./cloud/), not this phase.
 
 Entry: [`focus.md`](./focus.md). Build order: [`roadmap.md`](./roadmap.md). Product: [`../agents/charter.md`](../agents/charter.md).
 
@@ -16,9 +16,9 @@ Prefixes are `SITE-`.
 
 ### SITE-1  Landing  · [v1]
 
-**Depends on:** nothing (can proceed in parallel). Requires `apps/site` (or an agreed equivalent) to be added to authorized surfaces in `architecture.md` before files are created, unless the landing is a documented static output of an existing authorized surface.
+**Depends on:** nothing (can proceed in parallel). The surface is `apps/landing`, listed under authorized surfaces in `architecture.md`.
 **Unlocks:** SITE-2.
-**Done when:** `tableback.dev` serves a short landing: what it is, that it is self-hosted and AGPL-3.0, a link to the GitHub repo, and a link to the self-hosting guide. No customer data, no sign-up for a hosted SaaS. HTTPS only.
+**Done when:** `tableback.dev` serves a short landing: what it is, that it is self-hosted and AGPL-3.0, a link to the GitHub repo, and a link to the self-hosting guide. The project site holds no customer data. A hosted-product sign-up, if it exists later, lives on the cloud path (`app.tableback.dev`; see [`cloud/`](./cloud/)), not on this landing. HTTPS only.
 
 ---
 

@@ -8,9 +8,9 @@ import { ShopSignup } from "./routes/ShopSignup";
 
 function Home() {
   return (
-    <main className="page">
+    <main>
       <h1>Tableback</h1>
-      <p>Turn walk-ins into regulars. Self-hosted, open source, early scaffold.</p>
+      <p>Turn walk-ins into regulars. Self-hosted, open source.</p>
       <p>
         <Link to="/owner">Owner dashboard</Link>
       </p>
@@ -20,7 +20,7 @@ function Home() {
 
 function NotFound() {
   return (
-    <main className="page">
+    <main>
       <h1>Not found</h1>
       <Link to="/">Back home</Link>
     </main>

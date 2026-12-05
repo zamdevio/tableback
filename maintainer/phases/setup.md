@@ -4,7 +4,7 @@ How an operator gets a copy running, and how they keep it running. This is the "
 
 **Goal.** A stranger with a Cloudflare account can go from clone to a healthy, consented deployment in minutes, and later upgrade, back up, and rotate secrets without guesswork.
 
-**Scope.** `pnpm setup`, the Deploy to Cloudflare button, a post-deploy smoke, upgrade and migration runbooks, D1 backup and restore, secrets rotation. Product features live in the other phases. Public project docs at tableback.dev live in [`site.md`](./site.md). Deliverability DNS steps are authored with [`channels.md`](./channels.md) CH-2.
+**Scope.** `pnpm setup`, the Deploy to Cloudflare button, a post-deploy smoke, upgrade and migration runbooks, D1 backup and restore, secrets rotation. Product features live in the other phases. Public project docs at tableback.dev live in [`site.md`](./site.md). The optional hosted path is [`cloud/`](./cloud/), not this phase. Deliverability DNS steps are authored with [`channels.md`](./channels.md) CH-2.
 
 Entry: [`focus.md`](./focus.md). Build order: [`roadmap.md`](./roadmap.md).
 

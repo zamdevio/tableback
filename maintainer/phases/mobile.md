@@ -16,7 +16,7 @@ Prefixes are `M-`. The whole phase is **[later]** (was L-1, plus location and pu
 
 Was the start of L-1.
 
-**Depends on:** A-1 (the same sign-in API the app will use). Also requires `apps/mobile` to be added to authorized surfaces in `architecture.md` before any files are created.
+**Depends on:** A-1 (the same sign-in API the app will use), and a stable web owner surface — do not start M-0 while core `/owner` slices are still open. Also requires `apps/mobile` to be added to authorized surfaces in `architecture.md` before any files are created.
 **Unlocks:** M-1, LOC-3.
 **Done when:** `apps/mobile` exists in the workspace, is listed in `architecture.md`, builds, and lets the user set a worker base URL. It uses `@tableback/contract`. No new worker routes were added to make this compile.
 

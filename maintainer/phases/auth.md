@@ -1,6 +1,6 @@
 # Auth
 
-Owner identity for a self-hosted deployment. Lives in `apps/worker` (and the web/mobile clients that call it). There is no separate auth app and no hosted identity provider.
+Owner identity for a self-hosted deployment. Lives in `apps/worker` (and the web/mobile clients that call it). There is no separate auth app and no third-party hosted identity provider.
 
 **Goal.** The operator can sign in, stay signed in for a bounded session, and later add staff and stronger authenticators — without a customer ever creating an account.
 

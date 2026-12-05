@@ -20,9 +20,9 @@ export function OwnerLayout() {
 
   if (!token) {
     return (
-      <main className="page">
+      <main>
         <h1>Owner sign-in</h1>
-        <form onSubmit={signIn} className="form">
+        <form onSubmit={signIn}>
           <label>
             Owner token
             <input name="token" type="password" required autoComplete="off" />
@@ -34,8 +34,8 @@ export function OwnerLayout() {
   }
 
   return (
-    <div className="owner">
-      <nav className="nav">
+    <div>
+      <nav>
         <NavLink to="/owner" end>
           Overview
         </NavLink>
@@ -46,7 +46,7 @@ export function OwnerLayout() {
           Sign out
         </button>
       </nav>
-      <main className="page">
+      <main>
         <Outlet />
       </main>
     </div>

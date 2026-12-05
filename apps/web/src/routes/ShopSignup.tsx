@@ -47,19 +47,19 @@ export function ShopSignup() {
 
   if (state.phase === "done") {
     return (
-      <main className="page">
+      <main>
         <h1>Your reward</h1>
-        <p className="code">{state.code}</p>
+        <p>{state.code}</p>
         <p>Show this code at the counter. Valid until {state.expiresAt.slice(0, 10)}.</p>
       </main>
     );
   }
 
   return (
-    <main className="page">
+    <main>
       <h1>Welcome to {shop}</h1>
       <p>Join in and claim your free welcome reward.</p>
-      <form onSubmit={onSubmit} className="form">
+      <form onSubmit={onSubmit}>
         <label>
           Name
           <input name="name" required autoComplete="name" />
@@ -76,7 +76,7 @@ export function ShopSignup() {
           Birthday (optional, for a birthday treat)
           <input name="birthday" type="date" autoComplete="bday" />
         </label>
-        <label className="consent">
+        <label>
           <input name="consent" type="checkbox" required />
           <span>
             Yes, send me offers and rewards from {shop}. I can unsubscribe at any time with one

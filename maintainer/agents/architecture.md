@@ -6,7 +6,7 @@ Source of truth for topology and boundaries. Why, principles and decisions: [`ch
 
 Tableback is a self-hostable, open-source retention tool for restaurants and cafes. A customer scans a table QR code, fills a form with explicit marketing consent and gets a single-use reward code. Automations send review requests, birthday rewards, expiry reminders, loyalty points and referral rewards. The owner redeems codes, broadcasts to opted-in customers and reads basic stats.
 
-- **One deployment per operator.** Each operator deploys to their own Cloudflare account on the free tier. The project hosts nothing and holds no one's data. One deployment can serve several branches (`business_id`).
+- **One deployment per operator.** For v1, each operator deploys to their own Cloudflare account on the free tier. The project hosts nothing and holds no one's data. One deployment can serve several branches (`business_id`). An optional later hosted path is planned in [`../phases/cloud/`](../phases/cloud/) and must be added to this file before any control-plane app is created.
 - **Bring your own keys.** Mail and SMS providers sit behind adapters; the app works on email alone.
 - **Multi-location ready.** Every tenant-owned table carries `business_id`, so one deployment can serve several branches later.
 - **Consent first.** Opt-in is explicit and recorded; every message is unsubscribable; review requests are never gated. See [`../../docs/privacy.md`](../../docs/privacy.md).
@@ -18,6 +18,7 @@ Tableback is a self-hostable, open-source retention tool for restaurants and caf
 ```text
 apps/worker/        # Hono API, D1 via Drizzle, cron handler. The only backend.
 apps/web/           # Vite + React for Cloudflare Pages: public /r/:shop and owner /owner (PWA)
+apps/landing/       # Vite + React for Cloudflare Pages: project site at tableback.dev (no customer data)
 packages/contract/  # zod schemas + typed API client, shared by web (and future mobile)
 packages/db/        # Drizzle schema + SQL migrations (D1 / SQLite)
 packages/mailer/    # Mailer and TextSender interfaces; Resend and console adapters
@@ -28,12 +29,12 @@ maintainer/
 **Planned, not authorized yet:**
 
 - `apps/mobile` — Expo owner app for Android and iOS, same worker, user enters their server URL. Do not scaffold it until [`../phases/mobile.md`](../phases/mobile.md) M-0 and this file list it under Authorized surfaces.
-- A project site for `tableback.dev` (for example `apps/site`) — marketing and published docs, no customer data. Do not scaffold it until [`../phases/site.md`](../phases/site.md) SITE-1 and this file list it under Authorized surfaces.
 
 ### Dependency direction
 
 ```text
 apps/web ──────► packages/contract
+apps/landing ──► (no workspace deps)
 apps/worker ───► packages/contract, packages/db, packages/mailer
 packages/db, packages/mailer ──► (no workspace deps)
 ```

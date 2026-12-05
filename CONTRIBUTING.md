@@ -1,6 +1,6 @@
 # Contributing to Tableback
 
-Thanks for stopping by! Tableback is a free, self-hostable customer-retention tool for restaurants and cafes. A guest scans a table QR code, joins with a short form and gets a reward, and the owner can bring them back with friendly, opt-in messages. It runs on Cloudflare's free tier, and every restaurant owns its own data.
+Thanks for stopping by! Tableback is a free, self-hostable customer-retention tool for restaurants and cafes. A guest scans a table QR code, joins with a short form and gets a reward, and the owner can bring them back with friendly, opt-in messages. Self-hosting on Cloudflare's free tier is the primary path, and every restaurant owns its own data. An optional later cloud-managed tier is planned in [`maintainer/phases/cloud/`](./maintainer/phases/cloud/).
 
 ## Run it locally
 
