@@ -14,8 +14,9 @@ Prefixes are `SITE-`.
 
 ## v1
 
-### SITE-1  Landing  · [v1]
+### SITE-1  Landing  · [v1]  · done
 
+**Status:** done (2026-12-05). Live at [tableback.dev](https://tableback.dev).
 **Depends on:** nothing (can proceed in parallel). The surface is `apps/landing`, listed under authorized surfaces in `architecture.md`.
 **Unlocks:** SITE-2.
 **Done when:** `tableback.dev` serves a short landing: what it is, that it is self-hosted and AGPL-3.0, a link to the GitHub repo, and a link to the self-hosting guide. The project site holds no customer data. A hosted-product sign-up, if it exists later, lives on the cloud path (`app.tableback.dev`; see [`cloud/`](./cloud/)), not on this landing. HTTPS only.

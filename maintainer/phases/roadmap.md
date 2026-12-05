@@ -27,10 +27,10 @@ W-0 ──► CH-1 mailer wired ──► W-1 signup / offers / welcome ──�
 O-1 logs and O-2 deep health — parallel after W-0 (O-2 also needs CH-1).
 S-1 → S-2 → S-3 (smoke uses O-2) — parallel; required before v1 is shippable.
 V-1 → V-2 (bump script, changelog, tags) and V-3 (runtime version) — parallel; required before the first public release.
-SITE-1 landing — parallel.
+SITE-1 landing — done (live at tableback.dev).
 ```
 
-Suggested sequence if one person is building: **CH-1 → W-1 → WEB-1 → W-2 → D-1 → D-2 → D-3 → WEB-2 → W-3 → WEB-3 → LR-1 → A-1 → WEB-4 → CH-3 → CH-4 → W-4 → WEB-5 → W-5 → WEB-6 → AU-1 → AU-2 → AU-3 → AU-4 → LR-2 → WEB-7 → WEB-8 → CH-2 → O-1 → O-2 → S-1 → S-2 → S-3 → SITE-1 → V-1 → V-2 → V-3**.
+Suggested sequence if one person is building: **CH-1 → W-1 → WEB-1 → W-2 → D-1 → D-2 → D-3 → WEB-2 → W-3 → WEB-3 → LR-1 → A-1 → WEB-4 → CH-3 → CH-4 → W-4 → WEB-5 → W-5 → WEB-6 → AU-1 → AU-2 → AU-3 → AU-4 → LR-2 → WEB-7 → WEB-8 → CH-2 → O-1 → O-2 → S-1 → S-2 → S-3 → V-1 → V-2 → V-3**.
 
 ## Later (after v1)
 
@@ -51,7 +51,7 @@ M-0 ──► M-1 (A-1) ──► M-2 (W-3) ──► M-3 ──► M-4, M-5
 S-4 upgrade, S-5 backup, S-6 secrets rotation
 O-3 error hook, O-4 delivery metrics, O-5 audit log
 LOC-1 messages  ∥  LOC-2 web UI  ──► LOC-3 mobile UI
-SITE-1 ──► SITE-2 docs site ──► SITE-3 changelog
+SITE-1 (done) ──► SITE-2 docs site ──► SITE-3 changelog
 V-4 npm publish  [maybe]
 CL-1 org model ──► CL-2 hosted entry ──► CL-3 tenant provisioning ──► CL-4 usage and exit
 CL-11 single codebase ──► CL-10 cloud runtime ──► CL-2, CL-3, CL-7
