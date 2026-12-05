@@ -10,7 +10,7 @@ type State =
   | { phase: "error"; message: string };
 
 /**
- * Public QR landing form (roadmap slice T-1). The consent box starts unticked and is
+ * Public QR landing form (web slice WEB-1, needs worker W-1). The consent box starts unticked and is
  * required: no consent, no signup. Marketing messages always carry an unsubscribe link.
  */
 export function ShopSignup() {

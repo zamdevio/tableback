@@ -1,35 +1,83 @@
 # Roadmap
 
-Slices in build order. Each has a **Done when** line that can be checked. Active slots are in [`focus.md`](./focus.md); landed work goes to [`../shipped/README.md`](../shipped/README.md). Every slice follows the rules in [`../agents/rules.md`](../agents/rules.md): tests first, consent rules intact, `business_id` on everything.
+Cross-phase build order and the old-ID map. **Not** the agent entry point and not a status board — that is [`focus.md`](./focus.md). Slice details and "Done when" lines live in the phase docs listed there.
 
-## v1 (self-hostable on the Cloudflare free tier)
+Product: [`../agents/charter.md`](../agents/charter.md). Landed work: [`../shipped/README.md`](../shipped/README.md).
 
-| Slice   | What                             | Done when                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ------- | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **T-0** | Monorepo scaffold                | `pnpm verify` is green on CI; worker, web, contract, db and mailer exist; initial D1 migration applies locally. (Landed.)                                                                                                                                                                                                                                                                                           |
-| **T-1** | Signup and welcome code          | `POST /api/v1/public/:shop/signup` creates a customer with consent timestamp and wording version, issues a unique code like `EMI-4821` valid 14 days, and sends the welcome email. A repeat signup with the same email returns the existing active code instead of a second reward. `/r/:shop` shows the code. `GET /api/v1/owner/offers` and `POST /api/v1/owner/offers` and `POST /api/v1/owner/businesses` work. |
-| **T-2** | Customers, unsubscribe, deletion | `GET /u/:token` and the one-click `POST` set `unsubscribed_at` with no login; the customer list shows consent status; an owner can delete a customer and their messages; tests prove unsubscribed customers are never selected for sends.                                                                                                                                                                           |
-| **T-3** | Redeem and points                | `POST /api/v1/owner/redemptions` marks a code redeemed exactly once (a second attempt is rejected), writes a `redemptions` row, a visit and a points ledger entry. The owner Redeem page works by typing a code, and by camera scan where the browser supports it.                                                                                                                                                  |
-| **T-4** | Owner authentication             | Owner signs in with an email one-time code (Better Auth on Workers + D1 or equivalent); the placeholder `OWNER_API_TOKEN` bearer is removed or kept only as an explicit break-glass option; sessions expire; owner routes reject unauthenticated calls.                                                                                                                                                             |
-| **T-5** | Broadcast                        | The owner sends a promo to every customer who opted in; the result reports recipients and the number skipped for no consent; every message carries an unsubscribe link and `List-Unsubscribe` headers; sends are rate-limited to stay inside provider limits.                                                                                                                                                       |
-| **T-6** | Basic stats                      | The overview page shows customers, codes issued and redeemed, and messages sent, from `GET /api/v1/owner/stats`.                                                                                                                                                                                                                                                                                                    |
-| **T-7** | Email automations                | The cron job sends the review request (to everyone, no gating) a set time after a visit, the birthday reward about 7 days before the birthday, and expiry reminders before codes lapse; every job is idempotent through `messages.dedupe_key`, proven by a test that runs a sweep twice.                                                                                                                            |
-| **T-8** | Referrals                        | A customer's referral code is shown after signup; a referred signup rewards both sides once the friend redeems their first code, with abuse limits (one reward per referred email).                                                                                                                                                                                                                                 |
-| **T-9** | Setup script and Deploy button   | `pnpm setup` creates the D1 database, applies migrations, writes the wrangler config and prompts for secrets; the README has a working "Deploy to Cloudflare" button; a fresh clone reaches a healthy `/health` in under 10 minutes.                                                                                                                                                                                |
+## Critical path (v1)
 
-## Later
+```text
+W-0 ──► CH-1 mailer wired ──► W-1 signup / offers / welcome ──► WEB-1 QR form
+         │                         │
+         ├─► CH-3 templates        ├─► W-2 customer directory ──► WEB-2
+         ├─► CH-2 DNS / SPF / DKIM │         │                     (also D-1, D-3)
+         └─► CH-4 rate limits      │         ├─► D-1 unsub ──► D-2 suppression
+                                   │         │                      │
+                                   │         │                      ├─► W-4 broadcast ──► WEB-5
+                                   │         │                      │    (also A-1, CH-1, CH-4)
+                                   │         │                      └─► AU-1 scheduler ──► AU-2, AU-3, AU-4
+                                   │         └─► D-3 deletion ──► WEB-2
+                                   │
+                                   ├─► W-3 redeem ──► WEB-3
+                                   │         ├─► LR-1 points ──► LR-2 referrals ──► WEB-7
+                                   │         └─► W-5 stats ──► WEB-6   (also needs WEB-4)
+                                   │
+                                   └─► A-1 email OTP ──► WEB-4 ──► WEB-5, WEB-6, WEB-8 shop QR
 
-| Slice   | What                             | Done when                                                                                                                                                                                                                                       |
-| ------- | -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **L-1** | Expo owner app (Android and iOS) | `apps/mobile` is added to the authorized surfaces; the user enters their own server URL; it scans and redeems codes, sends broadcasts and shows stats through `@tableback/contract`; it talks to the same worker with no mobile-only endpoints. |
-| **L-2** | SMS and WhatsApp adapters        | At least one `TextSender` adapter ships, bring-your-own keys; without keys those messages are marked `skipped` and email still works; local marketing-SMS rules are documented.                                                                 |
-| **L-3** | Multi-location UI                | Owners can add locations, scope redemptions and stats per location, and print a QR per table or location.                                                                                                                                       |
-| **L-4** | Review insight                   | Optional private feedback box for any rating, shown alongside (never instead of) the public review link.                                                                                                                                        |
-| **L-5** | Operator docs                    | Upgrade guide, backup and restore of D1, and a data-export action.                                                                                                                                                                              |
+O-1 logs and O-2 deep health — parallel after W-0 (O-2 also needs CH-1).
+S-1 → S-2 → S-3 (smoke uses O-2) — parallel; required before v1 is shippable.
+SITE-1 landing — parallel.
+```
 
-## Out of scope
+Suggested sequence if one person is building: **CH-1 → W-1 → WEB-1 → W-2 → D-1 → D-2 → D-3 → WEB-2 → W-3 → WEB-3 → LR-1 → A-1 → WEB-4 → CH-3 → CH-4 → W-4 → WEB-5 → W-5 → WEB-6 → AU-1 → AU-2 → AU-3 → AU-4 → LR-2 → WEB-7 → WEB-8 → CH-2 → O-1 → O-2 → S-1 → S-2 → S-3 → SITE-1**.
 
-- Hosted multi-tenant SaaS, billing and sign-up plumbing. Each operator self-hosts.
-- Native customer apps. Customers never install anything.
-- Sales charts that need a link to the restaurant's till system.
-- Review gating of any kind.
+## Later (after v1)
+
+```text
+W-6 locations ──► WEB-10, M-4
+AU-2 ──► W-7 review insight ──► WEB-11
+AU-2..4 ──► AU-5 settings ──► WEB-14
+CH-5 SES
+CH-6 SMS / CH-7 WhatsApp ──► WEB-12, AU-6
+D-4 export ──► WEB-13
+D-5 retention  [maybe]
+LR-3 tiers ──► WEB-15
+LR-4 deeper referrals
+A-2 staff ──► WEB-17
+A-3 passkeys
+CH-8 owner-push send path ──► M-5, WEB-16 [maybe]
+M-0 ──► M-1 (A-1) ──► M-2 (W-3) ──► M-3 ──► M-4, M-5
+S-4 upgrade, S-5 backup, S-6 secrets rotation
+O-3 error hook, O-4 delivery metrics, O-5 audit log
+LOC-1 messages  ∥  LOC-2 web UI  ──► LOC-3 mobile UI
+SITE-1 ──► SITE-2 docs site ──► SITE-3 changelog
+```
+
+## Old IDs
+
+Nothing was dropped. The first roadmap used `T-` / `L-`. The second used a smaller set of `W-` / `WEB-` / `M-` / `S-` numbers; several of those IDs were then moved or compacted.
+
+| Oldest | Intermediate (if any) | Now                                                                     |
+| ------ | --------------------- | ----------------------------------------------------------------------- |
+| T-0    | W-0, WEB-0            | W-0, WEB-0                                                              |
+| T-1    | W-1, WEB-1            | W-1, WEB-1                                                              |
+| T-2    | W-2, WEB-2            | W-2 (list), D-1 (unsubscribe), D-2 (suppression), D-3 (deletion), WEB-2 |
+| T-3    | W-3, WEB-3            | W-3, WEB-3, LR-1 (points ledger)                                        |
+| T-4    | W-4, WEB-4            | A-1, WEB-4                                                              |
+| T-5    | W-5, WEB-5            | W-4 (broadcast API), WEB-5, CH-1 / CH-4 (headers, rate limits)          |
+| T-6    | W-6, WEB-6            | W-5, WEB-6                                                              |
+| T-7    | W-7                   | AU-1 (scheduler), AU-2 (review), AU-3 (birthday), AU-4 (expiry)         |
+| T-8    | W-8, WEB-7            | LR-2, WEB-7                                                             |
+| T-9    | S-1                   | S-1 (script), S-2 (Deploy button), S-3 (smoke)                          |
+| L-1    | M-0..M-3              | M-0, M-1, M-2, M-3                                                      |
+| L-2    | W-11, WEB-12          | CH-6, CH-7, WEB-12, AU-6                                                |
+| L-3    | W-9, WEB-10, M-4      | W-6, WEB-10, M-4                                                        |
+| L-4    | W-10, WEB-11          | W-7, WEB-11                                                             |
+| L-5    | W-12, WEB-13, S-2     | D-4, WEB-13, S-4, S-5                                                   |
+| —      | W-13, WEB-14          | AU-5, WEB-14                                                            |
+| —      | W-14, WEB-15          | LR-3, WEB-15                                                            |
+| —      | W-15, WEB-9           | LOC-1, LOC-2 (LOC-3 is new, mobile)                                     |
+| —      | WEB-8                 | WEB-8 (shop setup and QR)                                               |
+| —      | WEB-16, M-5           | CH-8, WEB-16, M-5                                                       |
+| —      | —                     | A-2 / A-3 / WEB-17 (staff, passkeys)                                    |
+| —      | —                     | O-1..O-5, SITE-1..SITE-3, D-5, LR-4, CH-2, CH-3, CH-5, S-6              |

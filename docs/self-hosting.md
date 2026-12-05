@@ -1,6 +1,6 @@
 # Self-hosting Tableback
 
-Each restaurant runs its own copy in its own Cloudflare account, on the free tier. Nothing is shared with the author or with other restaurants. A one-command setup script and a "Deploy to Cloudflare" button are planned (roadmap slice T-9); until then the steps below are manual.
+Each restaurant runs its own copy in its own Cloudflare account, on the free tier. Nothing is shared with the author or with other restaurants. A one-command setup script and a "Deploy to Cloudflare" button are planned ([`setup.md` S-1–S-3](../maintainer/phases/setup.md)); until then the steps below are manual.
 
 > The app is an early scaffold. These steps deploy a working API that answers `501` for unbuilt features.
 

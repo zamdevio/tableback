@@ -12,7 +12,7 @@ Tableback collects personal data for marketing. If you self-host it, **you are t
 | Honour opt-out    | Broadcasts and automations skip customers with `unsubscribed_at` set or no consent.                                                                                                                                  |
 | Data minimisation | Only name and email are required. Phone and birthday are optional, and birthday is month and day only.                                                                                                               |
 | Review requests   | Sent to every customer after a visit. Tableback never hides the review link from unhappy customers, because Google's policy prohibits review gating. Low ratings can additionally be offered a private feedback box. |
-| Deletion          | Planned: an owner action to delete a customer and their messages (roadmap slice T-2).                                                                                                                                |
+| Deletion          | Planned: an owner action to delete a customer and their messages ([`data.md` D-3](../maintainer/phases/data.md)).                                                                                                    |
 
 ## What you must do as the operator
 

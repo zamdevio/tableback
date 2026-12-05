@@ -8,7 +8,7 @@ export interface JobResult {
 /**
  * Cron entry point (`triggers.crons` in wrangler.jsonc). Each job must be idempotent: it
  * enqueues messages with a `dedupe_key`, so a repeated or overlapping run never double-sends.
- * Bodies land in roadmap slice T-7; today they are stubs that process nothing.
+ * Bodies land in automations slices AU-2, AU-3 and AU-4; the scheduler is AU-1. Today they are stubs that process nothing.
  */
 export const automationJobs = [
   { name: "review_requests", run: async (_env: Env, _now: Date) => 0 },

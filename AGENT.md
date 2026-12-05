@@ -2,6 +2,8 @@
 
 Coding agents: start here.
 
+**Read the [charter](./maintainer/agents/charter.md) first** — the product idea, principles and decisions that must not drift. For work, open [`maintainer/phases/focus.md`](./maintainer/phases/focus.md) next.
+
 ## Layout
 
 | Path               | Role                                                         |
@@ -17,8 +19,8 @@ Coding agents: start here.
 
 1. Touch only the apps and packages that exist. Do not invent others. Adding one means updating [`maintainer/agents/architecture.md`](./maintainer/agents/architecture.md) first.
 2. `maintainer/*` is the control plane, not product code.
-3. Read [`maintainer/agents/architecture.md`](./maintainer/agents/architecture.md), [`rules.md`](./maintainer/agents/rules.md) and [`git.md`](./maintainer/agents/git.md).
-4. Active work and slices: [`maintainer/phases/focus.md`](./maintainer/phases/focus.md) and [`roadmap.md`](./maintainer/phases/roadmap.md).
+3. Read the [charter](./maintainer/agents/charter.md), then [`architecture.md`](./maintainer/agents/architecture.md), [`rules.md`](./maintainer/agents/rules.md) and [`git.md`](./maintainer/agents/git.md).
+4. Work starts at [`maintainer/phases/focus.md`](./maintainer/phases/focus.md) (Now, Next, and every phase). Build order and the old-ID map: [`roadmap.md`](./maintainer/phases/roadmap.md).
 5. **Do not commit or push unless the user explicitly asks.**
 
 ## Commands

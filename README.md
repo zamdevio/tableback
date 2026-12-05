@@ -2,7 +2,9 @@
 
 Turn walk-ins into regulars. Tableback is a self-hostable, open-source customer-retention tool for restaurants and cafes. It runs on the Cloudflare free tier, and you deploy your own copy, so your customers' data stays in your own Cloudflare account.
 
-> **Status: early scaffold.** The monorepo, schema, API surface and CI are in place. The features themselves are stubs that answer `501 Not Implemented` until their roadmap slices land. Do not run this for real customers yet. See [`maintainer/phases/roadmap.md`](./maintainer/phases/roadmap.md).
+The [product charter](./maintainer/agents/charter.md) records why this exists, the rules that must not drift, and the day-one decisions. Agents: start at [`AGENT.md`](./AGENT.md) and read the charter first.
+
+> **Status: early scaffold.** The monorepo, schema, API surface and CI are in place. The features themselves are stubs that answer `501 Not Implemented` until their phase slices land. Do not run this for real customers yet. See the [charter](./maintainer/agents/charter.md), then [focus](./maintainer/phases/focus.md) for phases and [roadmap](./maintainer/phases/roadmap.md) for build order.
 
 ## How it works
 

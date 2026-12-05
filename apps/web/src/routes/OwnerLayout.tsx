@@ -2,7 +2,7 @@ import { type FormEvent, useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { OWNER_TOKEN_KEY } from "../api";
 
-/** Owner shell. Placeholder token sign-in until owner email-code auth lands (slice T-4). */
+/** Owner shell. Placeholder token sign-in until owner email-code auth lands (WEB-4, needs A-1). */
 export function OwnerLayout() {
   const [token, setToken] = useState(() => localStorage.getItem(OWNER_TOKEN_KEY) ?? "");
 

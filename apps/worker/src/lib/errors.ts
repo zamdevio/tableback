@@ -17,7 +17,7 @@ export function fail(c: Context, status: ContentfulStatusCode, code: string, mes
 
 /** Scaffold marker: the route exists and validates input, but the feature is not built yet. */
 export function notImplemented(c: Context, slice: string) {
-  return fail(c, 501, "not_implemented", `Not implemented yet (roadmap slice ${slice})`);
+  return fail(c, 501, "not_implemented", `Not implemented yet (slice ${slice})`);
 }
 
 export type ParseResult<T> = { ok: true; data: T } | { ok: false; response: Response };

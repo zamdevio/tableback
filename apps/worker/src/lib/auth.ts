@@ -17,7 +17,7 @@ export async function safeEqual(a: string, b: string): Promise<boolean> {
 /**
  * Placeholder owner auth: a single bearer token from the `OWNER_API_TOKEN` secret.
  * Fails closed when the secret is not configured. Replaced by real owner sign-in (email one-time
- * code) in roadmap slice T-4.
+ * code) in auth slice A-1.
  */
 export const requireOwner: MiddlewareHandler<AppBindings> = async (c, next) => {
   const expected = c.env.OWNER_API_TOKEN;

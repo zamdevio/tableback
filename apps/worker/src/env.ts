@@ -5,7 +5,7 @@ export interface Env {
   ALLOWED_ORIGINS?: string;
   /** Public web base URL, used to build unsubscribe links in messages. */
   PUBLIC_WEB_URL?: string;
-  /** Secret. Placeholder owner auth until accounts land (see maintainer/phases/roadmap.md). */
+  /** Secret. Placeholder owner auth until owner email-OTP auth lands (see maintainer/phases/auth.md, A-1). */
   OWNER_API_TOKEN?: string;
   MAIL_PROVIDER?: string;
   /** Secret. */

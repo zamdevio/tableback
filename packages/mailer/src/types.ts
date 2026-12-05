@@ -18,7 +18,7 @@ export interface Mailer {
 }
 
 /**
- * SMS and WhatsApp are interface-only for now (see maintainer/phases/roadmap.md, L-2).
+ * SMS and WhatsApp are interface-only for now (see maintainer/phases/channels.md, CH-6 and CH-7).
  * Without a configured sender the worker marks those messages `skipped` and still works on email.
  */
 export interface TextMessage {

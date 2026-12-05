@@ -15,23 +15,23 @@ export const ownerRoutes = new Hono<AppBindings>()
   .post("/businesses", async (c) => {
     const body = await parseJson(c, createBusinessInputSchema);
     if (!body.ok) return body.response;
-    return notImplemented(c, "T-1");
+    return notImplemented(c, "W-1");
   })
-  .get("/customers", (c) => notImplemented(c, "T-2"))
-  .get("/offers", (c) => notImplemented(c, "T-1"))
+  .get("/customers", (c) => notImplemented(c, "W-2"))
+  .get("/offers", (c) => notImplemented(c, "W-1"))
   .post("/offers", async (c) => {
     const body = await parseJson(c, createOfferInputSchema);
     if (!body.ok) return body.response;
-    return notImplemented(c, "T-1");
+    return notImplemented(c, "W-1");
   })
   .post("/redemptions", async (c) => {
     const body = await parseJson(c, redeemInputSchema);
     if (!body.ok) return body.response;
-    return notImplemented(c, "T-3");
+    return notImplemented(c, "W-3");
   })
   .post("/broadcasts", async (c) => {
     const body = await parseJson(c, broadcastInputSchema);
     if (!body.ok) return body.response;
-    return notImplemented(c, "T-5");
+    return notImplemented(c, "W-4");
   })
-  .get("/stats", (c) => notImplemented(c, "T-6"));
+  .get("/stats", (c) => notImplemented(c, "W-5"));
