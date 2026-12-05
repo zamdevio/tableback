@@ -1,0 +1,26 @@
+{
+  "name": "@tableback/db",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts"
+  },
+  "scripts": {
+    "generate": "drizzle-kit generate --config=drizzle.config.ts",
+    "check": "drizzle-kit check --config=drizzle.config.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.4"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261201.1",
+    "@types/node": "^24.10.1",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "^5.9.0",
+    "vitest": "^5.0.5"
+  }
+}

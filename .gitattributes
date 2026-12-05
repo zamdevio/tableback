@@ -1,0 +1,2 @@
+# Windows CI runners check out LF so tests read the same bytes as Linux/macOS.
+* text=auto eol=lf

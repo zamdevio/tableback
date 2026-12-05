@@ -1,0 +1,28 @@
+{
+  "name": "tableback-worker",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  // Non-secret vars only. Secrets: apps/worker/.dev.vars (local) or `wrangler secret put` (prod).
+  // See .dev.vars.example and docs/self-hosting.md.
+  "vars": {
+    "ENVIRONMENT": "production",
+    "ALLOWED_ORIGINS": "http://localhost:5173",
+    "PUBLIC_WEB_URL": "http://localhost:5173",
+    "MAIL_PROVIDER": "console"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tableback",
+      // Placeholder. Run `wrangler d1 create tableback` and paste the real id here
+      // (or keep it in an untracked wrangler.local.jsonc). Never commit real ids you want private.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "../../packages/db/drizzle"
+    }
+  ],
+  // Scheduled automations: review requests, birthday rewards, expiry reminders.
+  "triggers": {
+    "crons": ["0 * * * *"]
+  }
+}

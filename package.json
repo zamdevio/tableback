@@ -1,0 +1,36 @@
+{
+  "name": "tableback",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Tableback: self-hostable customer retention for restaurants and cafes",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "scripts": {
+    "build": "pnpm -r --if-present run build",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify": "pnpm typecheck && pnpm lint && pnpm test && pnpm build",
+    "web:dev": "pnpm --filter @tableback/web dev",
+    "web:build": "pnpm --filter @tableback/web build",
+    "web:deploy": "pnpm --filter @tableback/web run deploy",
+    "worker:dev": "pnpm --filter @tableback/worker dev",
+    "worker:build": "pnpm --filter @tableback/worker build",
+    "worker:deploy": "pnpm --filter @tableback/worker run deploy",
+    "db:generate": "pnpm --filter @tableback/db generate",
+    "db:migrate:local": "pnpm --filter @tableback/worker run db:migrate:local",
+    "db:migrate:remote": "pnpm --filter @tableback/worker run db:migrate:remote"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "typescript": "^5.9.0",
+    "vitest": "^5.0.5"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

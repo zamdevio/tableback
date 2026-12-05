@@ -1,0 +1,13 @@
+Tableback
+Copyright (c) 2026 Abdisamad Mohamed Farah (@zamdevio)
+
+This program is free software: you can redistribute it and/or modify it under the
+terms of the GNU Affero General Public License, version 3 (AGPL-3.0-only), as
+published by the Free Software Foundation. See the LICENSE file in the repository
+root for the full license text.
+
+If you run a modified version of Tableback as a network service for other people,
+the AGPL requires you to offer them the source code of your modified version.
+
+Third-party software remains under its own licenses as declared by the respective
+packages (see package manifests).

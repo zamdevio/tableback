@@ -1,0 +1,9 @@
+# Copy to .dev.vars (gitignored). Never commit real values.
+
+# Bearer token the owner dashboard / app sends to /api/v1/owner/*. Generate: openssl rand -hex 32
+OWNER_API_TOKEN=change-me
+
+# Mail: "console" logs messages and sends nothing. "resend" needs the two values below.
+MAIL_PROVIDER=console
+RESEND_API_KEY=
+MAIL_FROM=Your Cafe <hello@mail.example.com>
