@@ -1,29 +1,29 @@
 :root {
-  --bg: #fff8f5;
-  --bg-muted: #f8eeef;
+  --bg: #f6faf9;
+  --bg-muted: #e8f3f1;
   --bg-elevated: #ffffff;
-  --text: #1c1214;
-  --text-muted: #5a4549;
-  --border: #ead6d8;
-  --accent: #c70d3a;
-  --accent-hover: #a30a30;
-  --accent-soft: #ff2d55;
-  --coral: #ff6b6b;
-  --pink: #ff5e7e;
-  --rose: #ff2d55;
-  --btn-bg: #c70d3a;
-  --btn-bg-hover: #a30a30;
+  --text: #0b1f1d;
+  --text-muted: #3f5f5b;
+  --border: #cde3df;
+  --accent: #0f766e;
+  --accent-hover: #115e59;
+  --accent-soft: #ccfbf1;
+  --coral: #2dd4bf;
+  --pink: #14b8a6;
+  --rose: #0f766e;
+  --btn-bg: #0f766e;
+  --btn-bg-hover: #115e59;
   --btn-fg: #ffffff;
-  --banner-bg: #fff1f0;
-  --banner-border: #f3c4c8;
-  --code-bg: #fff0f2;
-  --code-fg: #9a1240;
-  --icon-bg: #fff0f2;
-  --shadow: 0 1px 2px rgb(28 18 20 / 0.04), 0 8px 24px rgb(28 18 20 / 0.06);
+  --banner-bg: #f0fdfa;
+  --banner-border: #99f6e4;
+  --code-bg: #f0fdfa;
+  --code-fg: #115e59;
+  --icon-bg: #f0fdfa;
+  --shadow: 0 1px 2px rgb(11 31 29 / 0.04), 0 8px 24px rgb(11 31 29 / 0.06);
   --ring: var(--accent);
-  --hero-glow-a: rgb(255 107 107 / 0.38);
-  --hero-glow-b: rgb(255 94 126 / 0.18);
-  --hero-glow-c: rgb(255 45 85 / 0.1);
+  --hero-glow-a: rgb(45 212 191 / 0.38);
+  --hero-glow-b: rgb(20 184 166 / 0.18);
+  --hero-glow-c: rgb(15 118 110 / 0.1);
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
   --wrap: 68rem;
@@ -33,26 +33,26 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #14090b;
-    --bg-muted: #1a0e10;
-    --bg-elevated: #1e1114;
-    --text: #f8eef0;
-    --text-muted: #c9b3b7;
-    --border: #3d2428;
-    --accent: #ff8a9c;
-    --accent-hover: #ffb0bc;
-    --btn-bg: #c70d3a;
-    --btn-bg-hover: #e31b4a;
+    --bg: #071412;
+    --bg-muted: #0b1c1a;
+    --bg-elevated: #102422;
+    --text: #e6faf7;
+    --text-muted: #8fb8b3;
+    --border: #1a3a36;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --btn-bg: #0f766e;
+    --btn-bg-hover: #115e59;
     --btn-fg: #ffffff;
-    --banner-bg: #2a1216;
-    --banner-border: #5c2a32;
-    --code-bg: #2a1216;
-    --code-fg: #ffb0bc;
-    --icon-bg: #2a1216;
+    --banner-bg: #0c2421;
+    --banner-border: #1a4a44;
+    --code-bg: #0c2421;
+    --code-fg: #5eead4;
+    --icon-bg: #0c2421;
     --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 10px 28px rgb(0 0 0 / 0.28);
-    --hero-glow-a: rgb(255 107 107 / 0.28);
-    --hero-glow-b: rgb(255 94 126 / 0.16);
-    --hero-glow-c: rgb(255 45 85 / 0.12);
+    --hero-glow-a: rgb(45 212 191 / 0.28);
+    --hero-glow-b: rgb(20 184 166 / 0.16);
+    --hero-glow-c: rgb(15 118 110 / 0.12);
   }
 }
 
@@ -176,7 +176,7 @@ a:hover {
 .hero-icon {
   width: 5.5rem;
   height: 5.5rem;
-  filter: drop-shadow(0 14px 28px rgb(255 45 85 / 0.35));
+  filter: drop-shadow(0 14px 28px rgb(15 118 110 / 0.35));
 }
 
 .wordmark {
